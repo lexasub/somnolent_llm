@@ -1,0 +1,62 @@
+# Конфигурация HTTP сервера SomnolentLLM
+
+# === SERVER SETTINGS ===
+host: "0.0.0.0"
+port: 8000
+log_level: "info"
+
+# === MODEL SETTINGS ===
+model_config: "config.qwen35.yaml"
+adapter_path: "./output/born_model.pt"  # Предварительно обученный адаптер
+
+# === EMBRYONIC MODE (PRENATAL DEVELOPMENT) ===
+# "Живой эмбрион" — онлайн-питание через HTTP/WebSocket
+# Если enabled=true, сервер запускает EmbryonicServer для кормления
+embryonic_mode:
+  enabled: true            # Включить режим эмбриона
+  port: 8000               # Порт для кормления (используем 8000)
+  auto_birth: true         # Автоматические роды при насыщении
+  min_gestation_hours: 1.0  # Минимальное время "беременности"
+  max_gestation_hours: 12.0 # Максимальное время
+  max_memories: 10000      # Ёмкость эпизодической памяти
+  entropy_threshold: 0.1   # Порог насыщения по энтропии
+
+# === FATIGUE MONITORING ===
+# Модель автоматически засыпает при превышении порога
+fatigue:
+  enabled: true
+  check_interval_sec: 60  # Проверка каждые 60 секунд
+  fatigue_threshold: 0.7  # Порог усталости (0.0-1.0)
+  auto_sleep: true        # Автоматически усыплять при превышении
+
+# === SLEEP SETTINGS ===
+# Параметры консолидации памяти
+sleep:
+  enabled: true
+  sleep_cycles: 2
+  nrem_steps: 30
+  rem_steps: 10
+  consolidation_batch_size: 32
+
+# === DATASET SETTINGS ===
+dataset:
+  max_capacity: 10000     # Максимум примеров в буфере
+  scan_extensions:        # Какие файлы сканировать
+    - ".py"
+    - ".md"
+    - ".txt"
+    - ".yaml"
+    - ".yml"
+
+# === MEMORY LIMITS ===
+memory:
+  max_gpu_memory_gb: 20.0  # Лимит GPU памяти
+  gc_interval_sec: 300     # Очистка кэша каждые 5 минут
+
+# === PERSISTENCE ===
+# Автозагрузка/сохранение чекпоинтов
+checkpoint:
+  auto_load: true          # Автозагрузка при старте
+  auto_save: false         # Автоосохранение при выключении (пока нет)
+  adapter_path: "./output/checkpoint_adapter.pt"
+  buffer_path: "./output/checkpoint_buffer.pt"

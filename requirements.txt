@@ -1,0 +1,37 @@
+# Core dependencies
+torch>=2.0.0
+transformers>=4.40.0  # Требуется для Nemotron-H (is_flash_attn_greater_or_equal_2_10)
+accelerate>=0.24.0
+
+# Tokenization
+tokenizers>=0.14.0
+sentencepiece>=0.1.99
+
+# Configuration
+pyyaml>=6.0
+dataclasses>=0.6
+
+# Utilities
+numpy>=1.24.0
+tqdm>=4.65.0
+packaging>=23.0
+
+# Optional: Quantization (для экономии памяти)
+# bitsandbytes>=0.41.0
+
+# Optional: Better performance
+# flash-attn>=2.3.0
+
+# HTTP Server
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+websockets>=11.0
+requests>=2.31.0
+
+# Development
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
+# black>=23.0.0
+# ruff>=0.1.0
+# mypy>=1.5.0

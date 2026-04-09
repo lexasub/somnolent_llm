@@ -1,0 +1,56 @@
+# SomnolentLLM Qwen3.5 Configuration
+# Скопируйте этот файл в config.yaml и укажите путь к модели
+
+# Путь к локальной модели Qwen3.5-2B
+model_path: "/path/to/Qwen/Qwen3.5-2B"
+# Или используйте переменную окружения QWEN_MODEL_PATH
+
+# Параметры модели
+max_position_embeddings: 262144  # 256K контекст
+trust_remote_code: true
+
+# Тип данных и устройства
+torch_dtype: "bf16"  # bf16 для современных GPU
+device_map: "auto"  # auto для multi-GPU
+
+# Qwen3.5 специфичные параметры
+# Transformer слои для LoRA (full_attention)
+transformer_layer_indices: [3, 7, 11, 15, 19, 23]
+
+# Somnolent параметры
+sleep_enabled: true
+fatigue_monitoring: true
+sleep_replay_ratio: 0.1  # Доля опыта для реплея во сне
+memory_compression_ratio: 0.5  # Степень сжатия памяти
+
+# LoRA конфигурация для Transformer слоев
+lora_config:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  init_method: "svd"
+
+# Эмбриогенез (опционально)
+embryogenesis:
+  enabled: true
+  parent_models:
+    - path: "/path/to/Qwen/Qwen3.5-4B-Base"
+      weight: 1.0
+  lora_init_method: "svd"
+  svd_rank: 32
+  num_synthetic_memories: 1000
+  sleep_cycles: 3
+
+# Дополнительные параметры
+seed: 42
+verbose: true
